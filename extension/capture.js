@@ -371,6 +371,8 @@
         const c = getCS(ch);
         if (c.display === 'none') continue;
         if (c.display !== 'inline' || REPLACED.has(ch.localName) || ch.shadowRoot || hasBox(c)) return false;
+        // Side margins/padding add space a single text layer can't hold; keep those pieces separate.
+        if (px(c.marginLeft) + px(c.marginRight) + px(c.paddingLeft) + px(c.paddingRight) > 0.5) return false;
         for (const w of ['::before', '::after']) { const p = getCS(ch, w).content; if (p && p !== 'none' && p !== 'normal') return false; }
         if (!ok(ch)) return false;
       }
